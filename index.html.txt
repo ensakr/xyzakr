@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Buluşma Sorusu</title>
+  <style>
+    body { 
+      display:flex; justify-content:center; align-items:center; 
+      height:100vh; margin:0; font-family:sans-serif; background:#f5f5f5; 
+    }
+    .card {
+      background:#fff; padding:30px; border-radius:15px; 
+      box-shadow:0 8px 20px rgba(0,0,0,.1); text-align:center;
+    }
+    h1 { margin-bottom:25px; }
+    button {
+      font-size:20px; padding:12px 24px; margin:10px; 
+      border:none; border-radius:10px; cursor:pointer; transition:all .3s;
+    }
+    #yes { background:#10b981; color:#fff; }
+    #no  { background:#ef4444; color:#fff; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Bugün buluşalım mı?</h1>
+    <div>
+      <button id="yes" onclick="answerYes()">Evet 👍</button>
+      <button id="no" onclick="answerNo()">Hayır 👎</button>
+    </div>
+  </div>
+
+  <script>
+    // 🔹 Kendi numaranı buraya yaz (ör: 905551112233)
+    const PHONE = "905435287346"; 
+
+    function answerYes() {
+      const msg = encodeURIComponent("Bugün buluşalım mı? Cevap: EVET 👍");
+      const wa = https://wa.me/${PHONE}?text=${msg};
+      window.location.href = wa;
+    }
+
+    function answerNo() {
+      let yesBtn = document.getElementById("yes");
+      let noBtn = document.getElementById("no");
+      
+      // Hayır küçülür, pasif olur
+      noBtn.style.transform = "scale(0.5)";
+      noBtn.disabled = true;
+
+      // Evet büyür, parlamaya başlar
+      yesBtn.style.transform = "scale(1.5)";
+      yesBtn.style.boxShadow = "0 0 20px rgba(16,185,129,.6)";
+    }
+  </script>
+</body>
+</html>
